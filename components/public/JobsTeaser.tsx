@@ -16,7 +16,7 @@ import {
 } from "./icons";
 import { Btn, Reveal } from "./kit";
 import { SlotImage } from "./SlotImage";
-import { PublicJobCard } from "./jobs/PublicJobCard";
+import { FeaturedJobCard, PhoneFeaturedJobCard } from "./jobs/FeaturedJobCard";
 import { EASE, useMotionAllowed } from "./motion";
 import { Eyebrow, T, stagger } from "./primitives";
 
@@ -156,14 +156,14 @@ function JobsTeaserDesktop({ jobs }: { jobs: JobCardData[] }) {
           </div>
         </Reveal>
 
-        <div className="grid grid-cols-2 gap-5">
-          {jobs.map((job, i) => (
+        <div className="grid grid-cols-[repeat(4,minmax(0,1fr))_230px] gap-5">
+          {jobs.slice(0, 4).map((job, i) => (
             <Reveal key={job.id} delay={stagger(i)} className="h-full">
-              <PublicJobCard job={job} />
+              <FeaturedJobCard job={job} />
             </Reveal>
           ))}
 
-          <Reveal delay={stagger(jobs.length)} className="col-span-2 h-full">
+          <Reveal delay={stagger(Math.min(jobs.length, 4))} className="col-start-5 h-full">
             <Link
               href={JOBS_SECTION.cta.href}
               className="flex h-full flex-col justify-center gap-3.5 rounded-[18px] p-[26px] text-(--ink)"
@@ -193,7 +193,7 @@ function JobsTeaserDesktop({ jobs }: { jobs: JobCardData[] }) {
 function MobileJobCard({ job }: { job: JobCardData }) {
   return (
     <div className="w-[308px] shrink-0">
-      <PublicJobCard job={job} />
+      <PhoneFeaturedJobCard job={job} />
     </div>
   );
 }
