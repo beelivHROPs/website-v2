@@ -54,6 +54,16 @@
   flex: 1 1 auto;
 }
 
+/* PHONE TYPE (under 768px only). Same pair as the Beeliv apps' phone screens:
+   Lora headings, Karla for everything else, at the apps' phone sizes.
+   768px and up keeps Newsreader + Karla from app/globals.css, untouched. */
+@media (max-width: 767.98px) {
+  .public-site.public-site {
+    --font-sans: var(--font-sans-d), "Karla", system-ui, sans-serif;
+    --font-display: var(--font-phone-serif), Georgia, "Times New Roman", serif;
+  }
+}
+
 @layer base {
   .public-site a {
     color: var(--beeliv-purple);
@@ -94,6 +104,21 @@
     }
   }
 
+  @media (max-width: 767.98px) {
+    .ps-serif,
+    .public-site .jc-public .ap-serif {
+      font-weight: 600;
+      font-size-adjust: none;
+      letter-spacing: -0.01em;
+      line-height: 1.15;
+    }
+    /* Section headings top out at the apps' 28px page-title size; the
+       smaller card headings keep their own size. The 404 number is left alone. */
+    .ps-serif:not([class*="--fs-m:96"]) {
+      font-size: min(calc(var(--fs-m, 30) * 1px), 28px);
+    }
+  }
+
   .ps-eb {
     font-size: 11px;
     font-weight: 600;
@@ -117,6 +142,18 @@
     font-size: 17px;
     line-height: 1.6;
     color: var(--muted-text);
+  }
+  @media (max-width: 767.98px) {
+    .ps-bd,
+    .ps-sm {
+      font-size: 15px;
+      line-height: 1.6;
+    }
+    .ps-eb {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+    }
   }
   @media (min-width: 820px) {
     .ps-sm {
