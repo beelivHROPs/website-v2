@@ -10,52 +10,54 @@ import Link from "next/link";
 import { Bookmark } from "@/components/applicant/icons";
 import { JobCover } from "@/components/applicant/primitives";
 import { toggleGuestSavedJob, useGuestSavedJobs } from "@/lib/jobs/guest-saved";
-import type { JobCardData } from "@/lib/jobs/card";
+import { cardState, type JobCardData } from "@/lib/jobs/card";
+import { STATE_CHIP } from "@/lib/jobs/status";
 
-const PIN = "M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21zM12 7.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4z";
-const CLOCK = "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l3 2";
-
-function Chip({ d, children }: { d: string; children: string }) {
-  return (
-    <span className="ps-chip inline-flex items-center gap-1 !px-2.5 !py-1 !text-[12px]">
-      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#686672" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-        <path d={d} />
-      </svg>
-      {children}
-    </span>
-  );
-}
-
+/** Approved job photo card (Talent DK_AJobs, the Applicant "Jobs for you" card): photo with status, bookmark and title; pay; type · department and "View role". */
 export function FeaturedJobCard({ job }: { job: JobCardData }) {
   const saved = useGuestSavedJobs().includes(job.id);
   const href = `/jobs/${job.id}`;
+  const st = cardState(job);
+  const status = st === "open" ? { label: "Open", dot: "bg-[#16a34a]" } : st === "closing-soon" ? { label: "Closes soon", dot: "bg-[#d97706]" } : { label: STATE_CHIP[st], dot: "bg-[#9a94a3]" };
+  const [amount, per] = (job.pay ?? "").split(/\s*\/\s*/);
   return (
-    <article className="ps-cd jc-public flex h-full flex-col overflow-hidden">
-      <div className="relative h-[150px] overflow-hidden bg-[rgba(236,234,242,.6)]">
-        <JobCover image={job.image} department={job.department} className="absolute inset-0 size-full" />
-        <button
-          type="button"
-          onClick={() => toggleGuestSavedJob(job.id)}
-          aria-pressed={saved}
-          aria-label={saved ? `Remove ${job.role} from saved jobs` : `Save ${job.role}`}
-          title={saved ? "Saved on this device" : "Save role"}
-          className={`absolute top-2.5 right-2.5 flex size-9 items-center justify-center rounded-[10px] border-0 bg-white/90 transition-colors hover:bg-white ${saved ? "text-(--beeliv-purple)" : "text-(--ink)"}`}
-        >
-          <Bookmark className="size-[18px]" strokeWidth={1.7} fill={saved ? "currentColor" : "none"} aria-hidden="true" />
-        </button>
-      </div>
-      <div className="flex grow flex-col gap-2 px-[18px] pt-[18px] pb-5">
-        <Link href={href} className="text-[18px] leading-tight font-bold text-(--ink) hover:text-(--beeliv-purple)">
-          {job.role}
-        </Link>
-        <span className="text-[14px] text-(--muted-text)">{job.company}</span>
-        <div className="flex flex-wrap gap-1.5 pt-1">
-          {job.location ? <Chip d={PIN}>{job.location}</Chip> : null}
-          {job.employmentType ? <Chip d={CLOCK}>{job.employmentType}</Chip> : null}
-        </div>
-        <Link href={href} className="ps-ln mt-auto self-start pt-2.5 text-[15px] font-bold" aria-label={`View role: ${job.role} at ${job.company}`}>
-          View Role →
-        </Link>
+    <article className="jc-public group relative flex h-full flex-col overflow-hidden rounded-[22px] bg-white shadow-[0_1px_2px_rgba(28,18,40,.05),0_14px_30px_-18px_rgba(28,18,40,.3)] transition-shadow hover:shadow-[0_1px_2px_rgba(28,18,40,.06),0_20px_38px_-18px_rgba(28,18,40,.38)]">
+      <Link href={href} className="relative block h-[178px] overflow-hidden bg-[#F6EEF9]" aria-label={`${job.role} at ${job.company}`}>
+        <JobCover image={job.image} department={job.department} className="absolute inset-0 size-full transition-transform duration-500 group-hover:scale-[1.03]" />
+        <span aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(180deg,rgba(20,10,30,0)_35%,rgba(20,10,30,.78))]" />
+        <span className="absolute top-3.5 left-3.5 inline-flex h-7 items-center gap-1.5 rounded-full bg-white px-2.5 text-[12.5px] font-extrabold text-(--ink)">
+          <span className={`size-[7px] rounded-full ${status.dot}`} aria-hidden="true" />
+          {status.label}
+        </span>
+        <span className="absolute inset-x-4 bottom-3 text-white">
+          <b className="ps-serif block truncate !text-[25px] leading-[1.1] font-semibold">{job.role}</b>
+          <span className="block truncate text-[13px] text-white/85">
+            {job.company}
+            {job.location ? ` · ${job.location}` : ""}
+          </span>
+        </span>
+      </Link>
+      <button
+        type="button"
+        onClick={() => toggleGuestSavedJob(job.id)}
+        aria-pressed={saved}
+        aria-label={saved ? `Remove ${job.role} from saved jobs` : `Save ${job.role}`}
+        title={saved ? "Saved on this device" : "Save role"}
+        className="absolute top-3 right-3 flex size-9 items-center justify-center rounded-full border-0 bg-white text-(--beeliv-purple) shadow-[0_2px_8px_rgba(0,0,0,.15)]"
+      >
+        <Bookmark className="size-[18px]" strokeWidth={1.7} fill={saved ? "currentColor" : "none"} aria-hidden="true" />
+      </button>
+      <div className="flex grow flex-col px-4 pt-3 pb-3.5">
+        <p className="flex items-baseline justify-between gap-2 border-b border-[#ece6ef] pb-3">
+          {amount ? <b className="text-[16px] text-(--ink) tabular-nums">{amount}</b> : <span className="text-[14px] text-(--muted-text)">Pay discussed at interview</span>}
+          {per ? <span className="text-[13px] text-(--muted-text)">/ {per}</span> : null}
+        </p>
+        <p className="mt-auto flex items-center justify-between gap-2 pt-3">
+          <span className="truncate text-[13px] text-(--muted-text)">{[job.employmentType, job.department].filter(Boolean).join(" · ")}</span>
+          <Link href={href} className="shrink-0 text-[14px] font-extrabold whitespace-nowrap text-(--beeliv-purple)" aria-label={`View role: ${job.role} at ${job.company}`}>
+            View role →
+          </Link>
+        </p>
       </div>
     </article>
   );
