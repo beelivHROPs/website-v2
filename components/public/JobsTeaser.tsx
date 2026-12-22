@@ -46,8 +46,7 @@ function splitLast(s: string): [string, string] {
  * sub-components below), same split as Hero.tsx.
  */
 export function JobsTeaser({ jobs }: { jobs: JobCardData[] }) {
-  // No sample jobs on a live domain: an honest note instead of the carousel.
-  if (jobs.length === 0) return <RolesSoonTeaser />;
+  // No jobs yet: the section (heading, points, photos) stays; only the cards become an honest note.
   return (
     <>
       <JobsTeaserDesktop jobs={jobs} />
@@ -56,12 +55,12 @@ export function JobsTeaser({ jobs }: { jobs: JobCardData[] }) {
   );
 }
 
-function RolesSoonTeaser() {
+function RolesSoonNote({ className = "" }: { className?: string }) {
   return (
-    <section className="border-t border-(--soft-border) px-6 py-16 text-center wf-d:py-24">
-      <h2 className="ps-serif [--fs-d:44] [--fs-m:30]">Roles will be published here soon</h2>
-      <p className="ps-bd mx-auto mt-3 max-w-md">We have no open roles to show right now. Please check back shortly.</p>
-    </section>
+    <div role="status" className={cn("rounded-[22px] border border-dashed border-[rgba(91,8,123,.22)] bg-white/70 px-6 py-10 text-center", className)}>
+      <p className="ps-serif !text-[26px]">Roles will be published here soon</p>
+      <p className="ps-bd mx-auto mt-2 max-w-md">We have no open roles to show right now. Please check back shortly.</p>
+    </div>
   );
 }
 
@@ -156,7 +155,7 @@ function JobsTeaserDesktop({ jobs }: { jobs: JobCardData[] }) {
           </div>
         </Reveal>
 
-        <div className="grid grid-cols-[repeat(4,minmax(0,1fr))_230px] gap-5">
+        {jobs.length === 0 ? <RolesSoonNote /> : <div className="grid grid-cols-[repeat(4,minmax(0,1fr))_230px] gap-5">
           {jobs.slice(0, 4).map((job, i) => (
             <Reveal key={job.id} delay={stagger(i)} className="h-full">
               <FeaturedJobCard job={job} />
@@ -180,7 +179,7 @@ function JobsTeaserDesktop({ jobs }: { jobs: JobCardData[] }) {
               </span>
             </Link>
           </Reveal>
-        </div>
+        </div>}
       </div>
     </section>
   );
@@ -426,6 +425,7 @@ function JobsTeaserMobile({ jobs }: { jobs: JobCardData[] }) {
           )}
         </Reveal>
 
+        {jobs.length === 0 ? <RolesSoonNote className="mr-5" /> : <>
         <div
           ref={scroller}
           onPointerDown={cancelNudge}
@@ -470,6 +470,7 @@ function JobsTeaserMobile({ jobs }: { jobs: JobCardData[] }) {
           variant="bo"
           className="mr-5 !h-14 !text-[17px]"
         />
+        </>}
       </div>
     </section>
   );

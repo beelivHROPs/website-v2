@@ -4,7 +4,6 @@ import { MenuProvider, StickyBar } from "@/components/public/SiteHeader";
 import { HERO } from "@/lib/public-site/content";
 import {getLivePublicJobs,publicJobsEnabled} from '@/lib/server/public-jobs/runtime';
 import {toLiveJobDisplay} from '@/lib/jobs/live-display';
-import {weeklyFeatured} from '@/lib/jobs/rotation';
 
 export const metadata: Metadata = {
   title: { absolute: "Beeliv Hospitality" },
@@ -15,10 +14,10 @@ export const metadata: Metadata = {
 export const dynamic = "force-dynamic";
 
 export default async function HomePage() {
-  // Featured = 4 open jobs: anything posted this week first, the rest rotate weekly (lib/jobs/rotation.ts).
+  // Featured = the 4 newest open jobs (newest posted first). A new job pushes the oldest of the 4 off.
   let jobs:Parameters<typeof HomeBody>[0]['jobs']=[],jobsUnavailable=false;
   if(publicJobsEnabled()){
-    try{const result=await getLivePublicJobs({featured:true,limit:50});jobs=weeklyFeatured(result.items,result.asOf,4).map(job=>toLiveJobDisplay(job,result.asOf));}catch{jobsUnavailable=true;}
+    try{const result=await getLivePublicJobs({featured:true,limit:4});jobs=result.items.map(job=>toLiveJobDisplay(job,result.asOf));}catch{jobsUnavailable=true;}
   }
   return (
     <MenuProvider>
