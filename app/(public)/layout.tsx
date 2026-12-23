@@ -13,13 +13,17 @@ import "./dashboard-controls.css";
 // root tokens in app/globals.css are untouched.
 const newsreader = localFont({ src: [{ path: "../fonts/noto-sans-latin.woff2", weight: "100 900", style: "normal" }], variable: "--font-newsreader", display: "swap", adjustFontFallback: "Arial" });
 
+// Phones only (under 768px, see public-site.css): Lora headings, the same
+// serif the Admin, Client and Talent phone screens use.
+const phoneSerif = localFont({ src: [{ path: "../fonts/lora-latin.woff2", weight: "400 700", style: "normal" }], variable: "--font-phone-serif", display: "swap", adjustFontFallback: "Times New Roman" });
+
 export const metadata: Metadata = {
   title: { default: "Beeliv Hospitality", template: "%s | Beeliv Hospitality" },
 };
 
 export default function PublicLayout({ children }: LayoutProps<"/">) {
   return (
-    <div {...demoAttr()} className={`public-site ${newsreader.variable}`}>
+    <div {...demoAttr()} className={`public-site ${newsreader.variable} ${phoneSerif.variable}`}>
       {/* No-JS visitors: scroll reveals start hidden (opacity 0 / clipped) in the
           server HTML and only JS reveals them, so show everything as-is. */}
       <noscript>
