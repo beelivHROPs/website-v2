@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/public-site/seo";
 import { AboutBody } from "@/components/public/about/AboutBody";
 import { ABOUT_STORY } from "@/lib/public-site/about-content";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "About Us",
   description: ABOUT_STORY.lead,
-};
+  path: "/about",
+});
 
 /**
  * /about (About-Desktop / About-Mobile.dc.html): the Beeliv story, vision +

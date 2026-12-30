@@ -3,6 +3,7 @@ import { Btn, Reveal } from "@/components/public/kit";
 import { Eyebrow, T } from "@/components/public/primitives";
 import { SlotImage } from "@/components/public/SlotImage";
 import { BuildingIcon } from "@/components/public/icons";
+import { MirrorH1 } from "@/components/public/HeroParts";
 
 /**
  * Hero (Business-Desktop / Business-Mobile.dc.html "HERO"). Desktop: one
@@ -53,12 +54,13 @@ function BusinessHeroMobile() {
       <section className="flex flex-col gap-4 px-5 pt-11 pb-10">
         <Reveal when="mount" className="flex flex-col gap-4">
           <Eyebrow>{BUSINESS_HERO.eyebrow}</Eyebrow>
-          <h1 className="ps-serif [--fs-m:30]">
+          {/* Phone copy of the desktop <h1> above (CSS shows one or the other): one <h1> tag per page. */}
+          <MirrorH1 className="ps-serif [--fs-m:30]">
             <T>{BUSINESS_HERO.headlineLead}</T>{" "}
             <span className="ps-hl-b">
               <T>{BUSINESS_HERO.headlineAccent}</T>
             </span>
-          </h1>
+          </MirrorH1>
           <p className="ps-bd">
             <T>{BUSINESS_HERO.body}</T>
           </p>

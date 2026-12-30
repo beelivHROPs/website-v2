@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/public-site/seo";
 import { ContactForm } from "@/components/public/contact/ContactForm";
 import { ContactShell } from "@/components/public/contact/ContactShell";
 import { CONTACT_HERO } from "@/lib/public-site/contact-content";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Contact",
   description: CONTACT_HERO.bodyDesktop,
-};
+  path: "/contact",
+});
 
 /**
  * /contact (Contact-Desktop / Contact-Mobile.dc.html): hero + a single-step

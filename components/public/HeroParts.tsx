@@ -17,6 +17,11 @@ import { useMenu } from "./SiteHeader";
  * line-by-line reveal), with the highlighted phrase landing last. Words are
  * real text in the heading, so screen readers and copy/paste are unaffected.
  * In skeleton mode it renders the plain wrapped text the Skel boards show.
+ *
+ * `mirror`: the phone copy of a headline whose desktop copy is also in the
+ * page (CSS shows one or the other). It renders as role="heading" level 1
+ * instead of a second <h1> tag, so the page has exactly one <h1> while each
+ * layout still exposes its heading to screen readers. Looks identical.
  */
 export function HeroHeadline({
   lead,
@@ -25,6 +30,7 @@ export function HeroHeadline({
   className,
   skeleton = false,
   delay = 0.15,
+  mirror = false,
 }: {
   lead: string;
   accent: string;
@@ -32,15 +38,17 @@ export function HeroHeadline({
   className?: string;
   skeleton?: boolean;
   delay?: number;
+  mirror?: boolean;
 }) {
+  const Heading = mirror ? MirrorH1 : "h1";
   if (skeleton) {
     return (
-      <h1 className={className}>
+      <Heading className={className}>
         <T>{lead}</T>{" "}
         <span className={accentClassName}>
           <T>{accent}</T>
         </span>
-      </h1>
+      </Heading>
     );
   }
   const leadWords = lead.split(" ");
@@ -59,12 +67,21 @@ export function HeroHeadline({
     </span>
   );
   return (
-    <h1 className={className}>
+    <Heading className={className}>
       {leadWords.map((w, i) => word(w, i, 0))}
       <span className={accentClassName}>
         {accentWords.map((w, i) => word(w, i, leadWords.length + 4))}
       </span>
-    </h1>
+    </Heading>
+  );
+}
+
+/** A level-1 heading that is not an <h1> tag: the phone copy of a headline already in the page as <h1>. */
+export function MirrorH1({ className, children }: { className?: string; children: React.ReactNode }) {
+  return (
+    <div role="heading" aria-level={1} className={className}>
+      {children}
+    </div>
   );
 }
 

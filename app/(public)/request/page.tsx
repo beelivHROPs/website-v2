@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { REQUEST_HERO } from "@/lib/public-site/request-content";
+import { pageMetadata } from "@/lib/public-site/seo";
 import { RequestShell } from "@/components/public/request/RequestShell";
 import { RequestWizard } from "@/components/public/request/RequestWizard";
 
@@ -6,11 +8,11 @@ type SearchParams = Promise<{ [key: string]: string | string[] | undefined }>;
 
 // Static on purpose: a generateMetadata that reads searchParams suspends above
 // this route's own loading.tsx, so the parent (Home) skeleton would flash.
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Request talent",
-  description:
-    "Share a few details and a Beeliv representative will contact you to discuss your requirements.",
-};
+  description: REQUEST_HERO.body,
+  path: "/request",
+});
 
 /**
  * /request         = the four-step "what do you need" form.

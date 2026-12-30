@@ -3,6 +3,7 @@ import localFont from "next/font/local";
 import { MotionRoot } from "@/components/public/MotionRoot";
 import { demoAttr } from "@/lib/dev-demo-flag";
 import { ScreenScale } from "@/components/shared/ScreenScale";
+import { SITE_NAME, TITLE_TEMPLATE } from "@/lib/public-site/seo";
 import "./public-site.css";
 import "./dashboard-controls.css";
 
@@ -18,7 +19,7 @@ const newsreader = localFont({ src: [{ path: "../fonts/noto-sans-latin.woff2", w
 const phoneSerif = localFont({ src: [{ path: "../fonts/lora-latin.woff2", weight: "400 700", style: "normal" }], variable: "--font-phone-serif", display: "swap", adjustFontFallback: "Times New Roman" });
 
 export const metadata: Metadata = {
-  title: { default: "Beeliv Hospitality", template: "%s | Beeliv Hospitality" },
+  title: { default: SITE_NAME, template: TITLE_TEMPLATE },
 };
 
 export default function PublicLayout({ children }: LayoutProps<"/">) {
