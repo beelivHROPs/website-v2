@@ -3,6 +3,7 @@ import localFont from "next/font/local";
 import { Toaster } from "@/components/ui/toast";
 import { ScrollToTop } from "@/components/shared/ScrollToTop";
 import { isProductionEnv } from "@/lib/env/sample-data";
+import { SITE_NAME, SITE_URL, TITLE_TEMPLATE, jsonLdString, siteJsonLd } from "@/lib/public-site/seo";
 import "./globals.css";
 
 // App-wide (dashboards + everything except the new marketing site): Inter
@@ -25,11 +26,14 @@ const karlaBody = localFont({ src: [{ path: "./fonts/inter-latin.woff2", weight:
 // Non-production environments (local, staging) are never indexed; production keeps the default behaviour.
 export function generateMetadata(): Metadata {
   return {
+    metadataBase: new URL(SITE_URL),
     title: {
-      default: "Beeliv Hospitality",
-      template: "%s | Beeliv Hospitality",
+      default: SITE_NAME,
+      template: TITLE_TEMPLATE,
     },
     description: "Hospitality consulting, training and recruitment across Africa.",
+    openGraph: { type: "website", siteName: SITE_NAME },
+    twitter: { card: "summary" },
     ...(isProductionEnv() ? {} : { robots: { index: false, follow: false } }),
   };
 }
@@ -52,6 +56,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${interHeading.variable} ${karlaBody.variable} ${desktopSerif.variable} ${desktopSans.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
+        {/* Organization + WebSite structured data for search engines and AI search (lib/public-site/seo.ts). */}
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(siteJsonLd()) }} />
         <ScrollToTop />
         {children}
         <Toaster />

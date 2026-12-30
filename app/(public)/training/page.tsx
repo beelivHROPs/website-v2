@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/public-site/seo";
 import { TrainingBody } from "@/components/public/training/TrainingBody";
 import { TRAINING_HERO } from "@/lib/public-site/training-content";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Training & Services",
   description: TRAINING_HERO.body,
-};
+  path: "/training",
+});
 
 /**
  * /training (Training-Desktop.dc.html / Training-Mobile.dc.html): entirely

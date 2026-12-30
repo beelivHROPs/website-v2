@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/public-site/seo";
 import { BusinessShell } from "@/components/public/business/BusinessShell";
 import { BUSINESS_HERO } from "@/lib/public-site/business-content";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "For Businesses",
   description: BUSINESS_HERO.body,
-};
+  path: "/business",
+});
 
 /**
  * /business: "For Businesses" (Business-Desktop / Business-Mobile.dc.html).

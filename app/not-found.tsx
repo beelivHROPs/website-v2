@@ -27,12 +27,12 @@ const newsreader = localFont({ src: [{ path: "./fonts/noto-sans-latin.woff2", we
 
 export const metadata: Metadata = {
   // `absolute` (not a plain string) so this bypasses app/layout.tsx's own
-  // `title.template: "%s | Beeliv"` - this file sits directly under that
+  // `title.template: "%s - Beeliv Hospitality"` - this file sits directly under that
   // root layout (see the doc comment above), so a plain string here would
-  // get double-suffixed: "Page Not Found | Beeliv Hospitality | Beeliv".
+  // get double-suffixed: "Page Not Found - Beeliv Hospitality - Beeliv Hospitality".
   // Per node_modules/next/dist/docs/.../generate-metadata.md ("absolute"),
   // `title.absolute` is exactly the documented escape hatch for this.
-  title: { absolute: "Page Not Found | Beeliv Hospitality" },
+  title: { absolute: "Page Not Found - Beeliv Hospitality" },
 };
 
 export default function NotFound() {

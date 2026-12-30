@@ -279,6 +279,7 @@ function HeroMobile({ skeleton }: { skeleton: boolean }) {
           accentClassName="text-(--antique-gold)"
           className="ps-serif text-white"
           skeleton={skeleton}
+          mirror
         />
 
         <Reveal

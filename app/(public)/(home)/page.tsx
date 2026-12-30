@@ -1,14 +1,17 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/public-site/seo";
 import { HomeBody } from "@/components/public/HomeBody";
 import { MenuProvider, StickyBar } from "@/components/public/SiteHeader";
 import { HERO } from "@/lib/public-site/content";
 import {getLivePublicJobs,publicJobsEnabled} from '@/lib/server/public-jobs/runtime';
 import {toLiveJobDisplay} from '@/lib/jobs/live-display';
 
-export const metadata: Metadata = {
-  title: { absolute: "Beeliv Hospitality" },
+export const metadata: Metadata = pageMetadata({
+  title: "Beeliv Hospitality - Hospitality Consulting, Training and Recruitment",
   description: HERO.body,
-};
+  path: "/",
+  absoluteTitle: true,
+});
 
 // Featured jobs depend on today's date, so the page is rendered per request.
 export const dynamic = "force-dynamic";
