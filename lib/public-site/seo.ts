@@ -3,6 +3,9 @@ import { ABOUT_STORY } from "./about-content";
 import { CONTACT_INFO } from "./contact-content";
 import { ROUTES } from "./content";
 
+/** The card shown when a beeliv.co link is shared (WhatsApp, LinkedIn, X): 1200 x 630. */
+export const SHARE_IMAGE = { url: "/images/share-image.png", width: 1200, height: 630, alt: "Beeliv Hospitality - Transforming hospitality through people, systems and service excellence." };
+
 /**
  * Search and share metadata for the public site (beeliv.co).
  *
@@ -32,8 +35,8 @@ export function pageMetadata({
     title: absoluteTitle ? { absolute: title } : title,
     description,
     alternates: { canonical: path },
-    openGraph: { type: "website", siteName: SITE_NAME, url: path, title: fullTitle, description },
-    twitter: { card: "summary", title: fullTitle, description },
+    openGraph: { type: "website", siteName: SITE_NAME, url: path, title: fullTitle, description, images: [SHARE_IMAGE] },
+    twitter: { card: "summary_large_image", title: fullTitle, description, images: [SHARE_IMAGE.url] },
   };
 }
 
